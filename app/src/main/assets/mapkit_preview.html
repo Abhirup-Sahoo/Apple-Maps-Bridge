@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline' https://cdn.apple-mapkit.com; style-src 'unsafe-inline' https://cdn.apple-mapkit.com; img-src https://*.apple.com https://*.apple-mapkit.com data: blob:; connect-src https://*.apple-mapkit.com https://*.apple.com;" />
+  <title>Apple Maps Bridge Preview</title>
+  <style>
+    html, body, #map {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F4F5F7;
+      color: #14171D;
+    }
+    body.dark, body.dark #map {
+      background: #14171D;
+      color: #F4F5F7;
+    }
+    #status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 16px;
+      text-align: center;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"><div id="status">Loading Apple MapKit JS preview…</div></div>
+  <script src="https://cdn.apple-mapkit.com/mk/5.x.x/mapkit.js" crossorigin></script>
+  <script>
+    window.renderAppleMapsPreview = function(payload) {
+      try {
+        if (!payload || !payload.token || payload.token === "AWAITING_APPLE_DEVELOPER_TOKEN") {
+          document.getElementById("status").textContent = "Apple MapKit JS credentials not configured.";
+          return;
+        }
+        if (payload.dark) {
+          document.body.classList.add("dark");
+        }
+        if (typeof mapkit === "undefined") {
+          document.getElementById("status").textContent = "MapKit JS could not be loaded offline.";
+          return;
+        }
+        mapkit.init({
+          authorizationCallback: function(done) {
+            done(payload.token);
+          }
+        });
+        var container = document.getElementById("map");
+        container.innerHTML = "";
+        var center = new mapkit.Coordinate(payload.lat, payload.lon);
+        var map = new mapkit.Map(container, {
+          center: center,
+          colorScheme: payload.dark ? mapkit.Map.ColorSchemes.Dark : mapkit.Map.ColorSchemes.Light,
+          showsCompass: mapkit.FeatureVisibility.Adaptive,
+          showsScale: mapkit.FeatureVisibility.Adaptive,
+          isRotationEnabled: false
+        });
+        var annotation = new mapkit.MarkerAnnotation(center, {
+          title: payload.title || "Pinned Location",
+          subtitle: payload.subtitle || ""
+        });
+        map.addAnnotation(annotation);
+      } catch (err) {
+        document.getElementById("status").textContent = "Map preview unavailable.";
+      }
+    };
+  </script>
+</body>
+</html>

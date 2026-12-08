@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Apple Maps Bridge</string>
+    <string name="app_tagline">Inspect &amp; hand off Apple Maps links</string>
+    <string name="nav_bridge">Bridge</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_open">Open</string>
+    <string name="action_copy_link">Copy Link</string>
+    <string name="action_save">Save destination</string>
+    <string name="action_unsave">Remove saved destination</string>
+    <string name="action_open_navigation">Open in Navigation</string>
+    <string name="action_open_original">Open Original Link</string>
+    <string name="cd_app_logo">Apple Maps Bridge logo</string>
+    <string name="cd_qr_bitmap">QR code for Apple Maps link</string>
+</resources>
