@@ -49,6 +49,14 @@ android {
         !keyAliasValue.isNullOrBlank() &&
         !keyPasswordValue.isNullOrBlank()
 
+    val requireReleaseSigning = project.hasProperty("requireReleaseSigning") ||
+        System.getenv("REQUIRE_RELEASE_SIGNING")?.equals("true", ignoreCase = true) == true
+    if (requireReleaseSigning && !hasReleaseSigning) {
+        throw org.gradle.api.GradleException(
+            "Release signing credentials are required. Set ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD."
+        )
+    }
+
     signingConfigs {
         if (hasReleaseSigning) {
             create("release") {
