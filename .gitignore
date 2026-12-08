@@ -1,0 +1,38 @@
+# Gradle & Android
+.gradle/
+build/
+*/build/
+local.properties
+*.iml
+.idea/
+.cxx/
+captures/
+
+# Keystores & Signing Secrets
+*.jks
+*.keystore
+*.p8
+*.p12
+keystore.properties
+signing.properties
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Web
+web/node_modules/
+web/dist/
+web/.vercel/
+web/.vite/
+
+# Release binaries (distributed via GitHub Actions & GitHub Releases)
+release/android/*.apk
+release/android/*.aab
+release/android/*.idsig
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
