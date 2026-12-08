@@ -72,9 +72,9 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon
+        run: ./gradlew :app:assembleRelease :app:bundleRelease -PrequireReleaseSigning=true --no-daemon
 
-      - name: Validate artifacts and generate SHA-256 checksums
+      - name: Validate artifacts, verify signatures, and generate SHA-256 checksums
         run: |
           VERSION="${GITHUB_REF_NAME}"
           mkdir -p release-assets
@@ -82,12 +82,22 @@ jobs:
           cp "app/build/outputs/bundle/release/app-release.aab" "release-assets/Apple-Maps-Bridge-${VERSION}-release.aab"
           test -s "release-assets/Apple-Maps-Bridge-${VERSION}-release.apk"
           test -s "release-assets/Apple-Maps-Bridge-${VERSION}-release.aab"
-          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          "${ANDROID_HOME}/build-tools/36.0.0/apksigner" verify --verbose --print-certs "release-assets/Apple-Maps-Bridge-${VERSION}-release.apk"
+          jarsigner -verify -verbose -certs "release-assets/Apple-Maps-Bridge-${VERSION}-release.aab" | tail -n 20
+          (cd release-assets && sha256sum "Apple-Maps-Bridge-${VERSION}-release.apk" "Apple-Maps-Bridge-${VERSION}-release.aab" > SHA256SUMS.txt)
           cat release-assets/SHA256SUMS.txt
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assets-${{ github.ref_name }}
+          path: release-assets/
+          retention-days: 30
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: "Apple Maps Bridge ${{ github.ref_name }} — Initial Release"
           generate_release_notes: true
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
