@@ -28,9 +28,3 @@ data class AppleMapsParseResult(
     val warnings: List<String> = emptyList()
 )
 ```
-
-## 3. Configuring Optional Apple MapKit JS Credentials
-1. In the Apple Developer portal, create a **Maps ID** and a **MapKit JS Private Key (`.p8`)**.
-2. Sign a short-lived ES256 JWT on your secure backend server (never ship the `.p8` private key inside the Android APK).
-3. In Google AI Studio, open the **Secrets** panel and set `APPLE_MAPS_TOKEN` to your scoped MapKit JS JWT.
-4. When `APPLE_MAPS_TOKEN` is unset or left as `AWAITING_APPLE_DEVELOPER_TOKEN`, the app cleanly displays an *Awaiting Credentials* notice and routes users to native navigation handoff.

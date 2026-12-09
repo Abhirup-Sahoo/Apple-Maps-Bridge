@@ -94,7 +94,7 @@ fun MapKitPreviewPanel(
 
             if (!hasValidToken) {
                 Text(
-                    text = "Awaiting Credentials: Configure APPLE_MAPS_TOKEN to enable read-only Apple MapKit JS previews. External navigation handoff works offline and without a token.",
+                    text = "Preview unavailable: Apple MapKit JS credentials are not configured in this build. External navigation handoff works offline and without a token.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.testTag("mapkit_awaiting_credentials")

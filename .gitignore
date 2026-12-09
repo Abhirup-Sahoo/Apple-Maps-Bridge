@@ -1,38 +1,54 @@
 # Gradle & Android
 .gradle/
 build/
-*/build/
+**/build/
 local.properties
 *.iml
 .idea/
+.vscode/
 .cxx/
 captures/
 
-# Keystores & Signing Secrets
+# Keystores, Certificates & Signing Secrets
 *.jks
 *.keystore
 *.p8
 *.p12
+*.pem
+*.key
 keystore.properties
 signing.properties
 
-# Environment & Secrets
+# Environment & Private Configuration
 .env
 .env.*
-!.env.example
+google-services.json
+*service-account*
+
+# Advertising & Monetization Exclusions
+ads.txt
+app-ads.txt
+*admob*
 
 # Web
-web/node_modules/
-web/dist/
+**/node_modules/
+**/dist/
 web/.vercel/
 web/.vite/
 
-# Release binaries (distributed via GitHub Actions & GitHub Releases)
-release/android/*.apk
-release/android/*.aab
-release/android/*.idsig
+# Release Binaries & Internal Audit/Report Artifacts
+release/
+*.apk
+*.aab
+*.idsig
+INTERNAL_*.md
+PRIVATE_*.md
 
-# OS & Editor
+# OS, Temporary & Local Data
 .DS_Store
 Thumbs.db
 *.log
+*.tmp
+*.dump
+*.db
+*.sqlite

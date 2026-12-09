@@ -28,4 +28,4 @@
 - `android:usesCleartextTraffic="false"` enforced globally in `AndroidManifest.xml`.
 - Zero dangerous runtime permissions requested (no GPS, storage, or background location permissions).
 - `android:autoVerify="true"` is intentionally **not** declared on Apple's domains.
-- Optional `APPLE_MAPS_TOKEN` is injected via Gradle Secrets / `BuildConfig` and never hardcoded or logged. Apple private signing keys (`.p8`) must never be bundled in the client APK.
+- No private keys, developer tokens, or signing credentials are bundled in the client application.

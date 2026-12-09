@@ -377,7 +377,7 @@ export default function App() {
               <div className="meta-value">
                 {hasMapKitToken
                   ? "MapKit JS token configured."
-                  : "Awaiting Credentials (VITE_APPLE_MAPS_TOKEN). External handoff active."}
+                  : "Apple MapKit JS credentials are not configured in this build. External navigation handoff is active."}
               </div>
             </div>
           </div>

@@ -266,7 +266,7 @@ fun SettingsScreen(
                                 text = if (isMapKitConfigured) {
                                     "Lazy-loaded read-only preview enabled via official Apple MapKit JS."
                                 } else {
-                                    "Configure APPLE_MAPS_TOKEN in AI Studio Secrets to enable optional MapKit JS previews. External link handoff works without credentials."
+                                    "MapKit JS credentials are not configured in this build. External navigation handoff works offline and without a token."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
